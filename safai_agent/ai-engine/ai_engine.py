@@ -67,3 +67,76 @@ def predict_sanitation_issue(image):
         "bin_visibility": best_bin["label"],
         "bin_visibility_similarity": round(best_bin["score"], 4)
     }
+
+from datetime import datetime, timezone
+
+def assign_priority(complaint_data):
+
+    issue_type = complaint_data["issue_type"]
+    submitted_at = complaint_data["submitted_at"]
+    status = complaint_data["status"]
+
+    if status == "resolved":
+        return "Resolved"
+
+    current_time = datetime.now(timezone.utc)
+
+    complaint_time = datetime.fromisoformat(
+        submitted_at.replace("Z", "+00:00")
+    )
+
+    age_days = (
+        current_time - complaint_time
+    ).total_seconds() / 86400
+
+    if "large accumulation" in issue_type and age_days >= 2:
+        return "High"
+
+    elif "large accumulation" in issue_type:
+        return "Medium"
+
+    elif age_days >= 3:
+        return "High"
+
+    else:
+        return "Low"
+
+from datetime import timedelta
+
+def detect_hotspots(complaints, days=7, threshold=5):
+
+    current_time = datetime.now(timezone.utc)
+    cutoff_time = current_time - timedelta(days=days)
+
+    zones = ["Malir", "Korangi", "Orangi"]
+
+    zone_counts = {zone: 0 for zone in zones}
+
+    for complaint in complaints:
+
+        if complaint["status"] == "resolved":
+            continue
+
+        complaint_time = datetime.fromisoformat(
+            complaint["submitted_at"].replace("Z", "+00:00")
+        )
+
+        if complaint_time >= cutoff_time:
+            location = complaint["location"]
+
+            if location in zone_counts:
+                zone_counts[location] += 1
+
+    hotspots = []
+
+    for zone, count in zone_counts.items():
+
+        if count >= threshold:
+            hotspots.append({
+                "location": zone,
+                "complaint_count": count,
+                "period_days": days,
+                "status": "Potential Hotspot"
+            })
+
+    return hotspots
