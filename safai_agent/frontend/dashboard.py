@@ -85,6 +85,23 @@ def show_admin_login():
 
 def show_admin_dashboard():
 
+        st.markdown(
+        """
+        <style>
+        [data-testid="stMetricLabel"] {
+            color: #000000 !important;
+            font-weight: 800 !important;
+        }
+
+        [data-testid="stMetricLabel"] p {
+            color: #000000 !important;
+            font-weight: 800 !important;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True
+    )
+
     token = st.session_state.get("admin_token")
 
     if not token:
