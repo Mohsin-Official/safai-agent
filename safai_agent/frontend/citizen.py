@@ -64,11 +64,19 @@ def show_complaint_form():
 
         st.markdown("### 📍 Location Details")
 
-        st.text_input(
-            "City",
-            value="Karachi",
-            disabled=True
-        )
+        st.markdown(
+    """
+    <div style="
+        color: #000000;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    ">
+        City: Karachi
+    </div>
+    """,
+    unsafe_allow_html=True
+)
 
         selected_area = st.selectbox(
             "Select Your Local Area",
