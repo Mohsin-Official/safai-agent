@@ -56,7 +56,7 @@ def show_tracking_page():
 
                     st.write(f"**Complaint ID:** `{complaint['id']}`")
                     st.write(f"**Title:** {complaint['title']}")
-                    st.write(f"**Description:** {complaint['description']}")
+                    st.write(f"**Description:** {complaint.get('description') or 'Not provided'}")
                     st.write(f"**Category:** {complaint['category']}")
                     st.write(f"**Location:** {complaint.get('location') or 'Not provided'}")
 
