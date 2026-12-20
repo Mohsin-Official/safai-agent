@@ -85,14 +85,10 @@ def show_admin_login():
 
 def show_admin_dashboard():
 
-        st.markdown(
+    st.markdown(
         """
         <style>
-        [data-testid="stMetricLabel"] {
-            color: #000000 !important;
-            font-weight: 800 !important;
-        }
-
+        [data-testid="stMetricLabel"],
         [data-testid="stMetricLabel"] p {
             color: #000000 !important;
             font-weight: 800 !important;
