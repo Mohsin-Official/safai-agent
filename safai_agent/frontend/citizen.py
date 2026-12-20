@@ -2,7 +2,8 @@
 import streamlit as st
 import requests
 
-API_BASE_URL = "http://127.0.0.1:8000"
+API_BASE_URL = "https://spirited-flexibility-production-4f6b1312.up.railway.app"
+
 
 KARACHI_AREAS = [
     "Gulshan-e-Iqbal",
@@ -97,7 +98,7 @@ def show_complaint_form():
             type=["jpg", "jpeg", "png", "webp"]
         )
 
-        st.caption("Maximum image size: 5 MB")
+        st.caption("Maximum image size: 5 MlocalB")
 
         submitted = st.form_submit_button(
             "Submit Complaint",
